@@ -1,0 +1,123 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+:root {
+  --bg-primary: #030817;
+  --bg-secondary: #081226;
+  --cyan-primary: #4a9eff;
+  --cyan-secondary: #6bb6ff;
+  --cyan-dim: #1e3a6b;
+  --cyan-soft: #93c5fd;
+  --amber: #fbbf24;
+  --green: #4ade80;
+  --red: #f87171;
+  --gray: #64748b;
+}
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--cyan-soft);
+  overflow-x: hidden;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(74, 158, 255, 0.025) 0px,
+    transparent 1px,
+    transparent 2px,
+    rgba(74, 158, 255, 0.025) 3px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(30, 58, 107, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 107, 0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 10px rgba(74, 158, 255, 0.5), 0 0 20px rgba(74, 158, 255, 0.25);
+}
+.glow-cyan-strong {
+  box-shadow: 0 0 20px rgba(74, 158, 255, 0.7), 0 0 40px rgba(74, 158, 255, 0.4);
+  filter: drop-shadow(0 0 10px rgba(74, 158, 255, 0.5));
+}
+/* Corner brackets */
+.corner-brackets {
+  position: relative;
+}
+.corner-brackets::before,
+.corner-brackets::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--cyan-dim);
+}
+.corner-brackets::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+.corner-brackets::after {
+  top: -1px;
+  right: -1px;
+  border-left: none;
+  border-bottom: none;
+}
+.corner-brackets .corner-bottom-left,
+.corner-brackets .corner-bottom-right {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--cyan-dim);
+}
+.corner-brackets .corner-bottom-left {
+  bottom: -1px;
+  left: -1px;
+  border-right: none;
+  border-top: none;
+}
+.corner-brackets .corner-bottom-right {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-dim);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan-secondary);
+}
