@@ -1,0 +1,10 @@
+server:
+  port: ${PORT:4000}
+
+logging:
+  level:
+    com.axiom.backend: INFO
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  analysis-model: ${OPENAI_ANALYSIS_MODEL:gpt-5.5}
